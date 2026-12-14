@@ -26,6 +26,13 @@
 #define ANSI_COLOR_RESET   "\x1b[0m"
 
 
+typedef struct slist{
+  int pid;
+  char cmd[50];
+  struct slist *link;
+}list;
+
+
 void scan_input(char *prompt, char *input);
 char *get_command(char *input_string);
 
@@ -40,5 +47,9 @@ void extract_external_commands(char **external_commands);
 void extract_external_commands_clear(char **external_commands);
 void execute_multi_pipe(int count,char *cmd[]);
 
+int insert_first_cmd(list **head,int pid,char *cmd);
+
+
 int validation(int argc,char *argv[],int *cmd_pos,int *count);
+void delete_first(list **head);
 #endif

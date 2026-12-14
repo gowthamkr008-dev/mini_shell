@@ -3,9 +3,11 @@
 extern   char *external_cmd[153];
 static const char *builtins[] = {"echo", "printf", "read", "cd", "pwd", "pushd", "popd", "dirs", "let", "eval",
                           "set", "unset", "export", "declare", "typeset", "readonly", "getopts", "source",
-                          "exit", "exec", "shopt", "caller", "true", "type", "hash", "bind", "help", NULL };
+                          "exit", "exec", "shopt", "caller", "true", "type", "hash", "bind", "help","fg","bg","jobs", NULL };
 
 extern int status;
+extern list * head;
+extern int pid;
 
 char *get_command(char *input_string)
 {
@@ -59,6 +61,9 @@ void execute_internal_commands(char *input_str)
 	4.echo $$
 	5.echo $?
 	6.echo $SHELL
+	7.jobs
+	8.fg
+	9.bg
 	*/
 
 		char buff[100];
@@ -79,6 +84,10 @@ void execute_internal_commands(char *input_str)
 		return ;
 	}
 
+	if(strcmp(input_str,"clear")==0){
+    system("clear");
+	}
+
 
 	if(strncmp(input_str,"exit",4) == 0){
 		exit(0);
@@ -92,8 +101,48 @@ void execute_internal_commands(char *input_str)
 		}else if(strcmp(input_str+i,"$?")==0){
 			printf("%d\n",WEXITSTATUS(status));
 		}else if(strcmp(input_str+i,"$SHELL") == 0){
-			printf("shell\n");
+			printf("%s\n",getenv("SHELL"));
 		}
+	}
+	
+	if(strcmp(input_str,"jobs") == 0){
+
+
+		if(head != NULL){
+			list * temp = head;
+			while(temp){
+				printf("%s\n",temp->cmd);
+				temp = temp->link;
+			}
+		}
+		//print the linked list 
+		//list contain NULL nothing return
+		// if not print only prin thr command 
+	}
+
+	if(strcmp(input_str,"fg") ==0){
+
+	if(head == NULL){
+		printf("fg: current: no such job\n");
+	}else{
+		pid = head->pid;
+		kill(head->pid,SIGCONT);
+		printf("%s\n",head->cmd);
+		waitpid(head->pid,&status,WUNTRACED);
+		delete_first(&head);
+		pid = 0;
+	}
+
+		//continue the process using the 
+		// kill(head-> pid,SIGCONT)//wait the process has to complete until the process get over
+		// use waitpid(head->pid,&status,WUNTRACED);
+		// delete first
+	}
+
+	if(strcmp(input_str,"bg") == 0){
+		kill (head->pid,SIGCONT);
+		// register the signals or signal handelr
+		signal(SIGCHLD,signal_handler);
 
 	}
 	
@@ -101,3 +150,9 @@ void execute_internal_commands(char *input_str)
 
 
 }
+
+
+
+
+
+

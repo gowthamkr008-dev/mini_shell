@@ -54,6 +54,18 @@ void extract_external_commands(char **external_commands)
 }
 
 
+int insert_first_cmd(list **head,int pid,char *cmd){
+ 	list *new = malloc(sizeof(list));
+	if(new == NULL){
+	    return -1;
+	}
+	new->pid = pid;
+	new->link = *head;
+  strcpy(new->cmd,cmd);
+  *head = new;
+	return 0;
+}
+
 
 void commands_clear(char **commands)
 {
@@ -163,7 +175,15 @@ void execute_multi_pipe(int count,char *cmd[]){
 
 
 }
-
+void delete_first(list **head){
+  if(*head == NULL){
+    return;
+  }
+  list *temp = *head;
+  *head = (*head)->link;
+  free(temp);
+  return ;
+}
 
 
 

@@ -2,13 +2,15 @@
 
 char *external_cmd[153];
 extern char prompt[50];
+list * head = NULL;
+char *cmd;
 
 int pid,status;
 
 void signal_handler(int sig_num)
 {
   
-  if(sig_num == SIGINT || sig_num == SIGTSTP  )
+  if(sig_num == SIGINT)
   {
     printf("\n");
     if(pid == 0)
@@ -17,7 +19,55 @@ void signal_handler(int sig_num)
       fflush(stdout);
     }
   }
+
+
   
+  if( sig_num == SIGTSTP  )
+  {
+   printf("\n");
+    if(pid == 0)
+    {
+      printf("%s ",prompt);
+      fflush(stdout);
+    }else{
+      // int pid = getpid();
+      // printf("\n");
+      if(insert_first_cmd (&head,pid,cmd) == -1){
+        printf("insert failure\n");
+      }
+      list *temp = head;
+      while(temp != NULL){
+        printf("%d  %s\n",temp->pid,temp->cmd);
+        fflush(stdout);
+        temp = temp->link;
+      }
+
+      
+
+     
+
+      // with command press ctrl + z it process has stoped  
+      // store the command 
+      /*
+      logic for the insert first or insert last 
+      // inserting ths stopped process in sll ->insert first()
+      */
+
+      
+    }
+    
+  }
+
+  if(sig_num == SIGCHLD){
+    //logit to clear the resources
+    waitpid(head->pid,&status,WNOHANG);
+    delete_first(&head);
+  }
+  
+
+
+
+
   if(sig_num == SIGSEGV)
   {
     printf("Segmentation Fault\n");
@@ -26,6 +76,23 @@ void signal_handler(int sig_num)
   }
 
 }
+
+
+
+
+/*
+
+write in the logic in the signal function 
+job commands store in the single linked list
+typedef struct jobs{
+	int pid;
+	char cmd[25];	        //store the commmand 
+	struct list *link;
+}jobs;
+
+
+
+*/
 
 
 void scan_input(char *prompt,char * input)
@@ -41,13 +108,12 @@ void scan_input(char *prompt,char * input)
     
     strcpy(input," ");
     printf("%s ",prompt);
-    if(scanf("%[^\n]",input) == EOF)
-    {
-      printf("\n");
+    if(scanf("%[^\n]",input) == EOF){
+      printf("\nexit\n");
       exit(0);
     }
-    
-    getchar();
+      getchar();
+ 
     
     if(strncmp(input,"PS1=",4) == 0)
     {
@@ -58,7 +124,7 @@ void scan_input(char *prompt,char * input)
       }
     }else{
       
-      char *cmd = get_command(input);
+      cmd = get_command(input);
       int ret = check_command_type(cmd);
       
       if(ret == BUILTIN){
