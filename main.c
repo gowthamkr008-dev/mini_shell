@@ -8,7 +8,10 @@ int main()
   
     system("clear");
     char input[25];
-
+//    int n;
+//     scanf("%s",n);
+    // printf("%s",&ptr);
+    fflush(stdin);
     scan_input(prompt,input);
     
     return 0;

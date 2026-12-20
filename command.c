@@ -1,4 +1,5 @@
 //list command
+
 #include "shell.h"
 extern   char *external_cmd[153];
 static const char *builtins[] = {"echo", "printf", "read", "cd", "pwd", "pushd", "popd", "dirs", "let", "eval",
@@ -28,14 +29,14 @@ char *get_command(char *input_string)
 	return cmd;
 }
 
-
 int check_command_type(char *command)
 {
 	
 	int i =0,j;
 	for ( i = 0; builtins[i] != NULL; i++) 
 	{
-		if(strcmp(command,builtins[i]) == 0){
+		if(strcmp(command,builtins[i]) == 0)
+		{
 			return BUILTIN;
 		}
 	}
@@ -47,7 +48,6 @@ int check_command_type(char *command)
 		return EXTERNAL;
 	}
 }
-
 return NO_COMMAND;
 }
 
@@ -66,36 +66,34 @@ void execute_internal_commands(char *input_str)
 	9.bg
 	*/
 
-		char buff[100];
-
-	// check the input_str contain cd or not
-	if( strncmp(input_str,"cd",2) == 0) {
-		printf("cd\n");
-		// ->syscal "chdir" use to change the directory
-	chdir(input_str + 3);	
-	getcwd(buff,99);
-	printf("%s\n",buff);	
+	char buff[100];
+	
+	if( strncmp(input_str,"cd",2) == 0) 
+	{
+		chdir(input_str + 3);	
+		getcwd(buff,99);
+		printf("%s\n",buff);	
 	}
-
-	if(strncmp(input_str,"pwd",3) == 0){
-		printf("pwd\n");
+	
+	if(strncmp(input_str,"pwd",3) == 0)
+	{
 		getcwd(buff,99);
 		printf("%s\n",buff);
 		return ;
 	}
-
-	if(strcmp(input_str,"clear")==0){
-    system("clear");
-	}
-
-
-	if(strncmp(input_str,"exit",4) == 0){
+	
+	if(strncmp(input_str,"exit",4) == 0)
+	{
 		exit(0);
 	}
-
-	int i =4;
-	if(strncmp(input_str,"echo",4) == 0){
+	
+	int i = 4;
+	
+	if(strncmp(input_str,"echo",4) == 0)
+	{
+		
 		while(input_str[i] == ' ')i++;
+		
 		if(strcmp(input_str+i,"$$")==0){
 			printf("%d\n",getpid());
 		}else if(strcmp(input_str+i,"$?")==0){
@@ -105,24 +103,20 @@ void execute_internal_commands(char *input_str)
 		}
 	}
 	
-	if(strcmp(input_str,"jobs") == 0){
-
-
+	if(strcmp(input_str,"jobs") == 0)
+	{
 		if(head != NULL){
 			list * temp = head;
-			while(temp){
+			while(temp != NULL){
 				printf("%s\n",temp->cmd);
 				temp = temp->link;
 			}
 		}
-		//print the linked list 
-		//list contain NULL nothing return
-		// if not print only prin thr command 
 	}
-
-	if(strcmp(input_str,"fg") ==0){
-
-	if(head == NULL){
+	
+	if(strcmp(input_str,"fg") ==0)
+	{
+		if(head == NULL){
 		printf("fg: current: no such job\n");
 	}else{
 		pid = head->pid;
@@ -132,27 +126,13 @@ void execute_internal_commands(char *input_str)
 		delete_first(&head);
 		pid = 0;
 	}
-
-		//continue the process using the 
-		// kill(head-> pid,SIGCONT)//wait the process has to complete until the process get over
-		// use waitpid(head->pid,&status,WUNTRACED);
-		// delete first
-	}
-
-	if(strcmp(input_str,"bg") == 0){
-		kill (head->pid,SIGCONT);
-		// register the signals or signal handelr
-		signal(SIGCHLD,signal_handler);
-
-	}
-	
-
-
-
 }
 
-
-
-
-
-
+if(strcmp(input_str,"bg") == 0)
+{
+	if(head != NULL){
+	kill (head->pid,SIGCONT);
+	signal(SIGCHLD,signal_handler);
+}
+}
+}

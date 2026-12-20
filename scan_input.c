@@ -38,14 +38,9 @@ void signal_handler(int sig_num)
       list *temp = head;
       while(temp != NULL){
         printf("%d  %s\n",temp->pid,temp->cmd);
-        fflush(stdout);
+        // fflush(stdout);
         temp = temp->link;
       }
-
-      
-
-     
-
       // with command press ctrl + z it process has stoped  
       // store the command 
       /*
@@ -63,11 +58,6 @@ void signal_handler(int sig_num)
     waitpid(head->pid,&status,WNOHANG);
     delete_first(&head);
   }
-  
-
-
-
-
   if(sig_num == SIGSEGV)
   {
     printf("Segmentation Fault\n");
@@ -77,22 +67,6 @@ void signal_handler(int sig_num)
 
 }
 
-
-
-
-/*
-
-write in the logic in the signal function 
-job commands store in the single linked list
-typedef struct jobs{
-	int pid;
-	char cmd[25];	        //store the commmand 
-	struct list *link;
-}jobs;
-
-
-
-*/
 
 
 void scan_input(char *prompt,char * input)

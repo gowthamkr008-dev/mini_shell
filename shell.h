@@ -28,7 +28,7 @@
 
 typedef struct slist{
   int pid;
-  char cmd[50];
+  char cmd[150];
   struct slist *link;
 }list;
 
