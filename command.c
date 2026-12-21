@@ -1,6 +1,7 @@
 //list command
 
 #include "shell.h"
+#include <signal.h>
 extern   char *external_cmd[153];
 static const char *builtins[] = {"echo", "printf", "read", "cd", "pwd", "pushd", "popd", "dirs", "let", "eval",
                           "set", "unset", "export", "declare", "typeset", "readonly", "getopts", "source",
@@ -94,7 +95,7 @@ void execute_internal_commands(char *input_str)
 		
 		while(input_str[i] == ' ')i++;
 		
-		if(strcmp(input_str+i,"$$")==0){
+		if(strcmp(input_str + i,"$$")==0){
 			printf("%d\n",getpid());
 		}else if(strcmp(input_str+i,"$?")==0){
 			printf("%d\n",WEXITSTATUS(status));
@@ -114,7 +115,7 @@ void execute_internal_commands(char *input_str)
 		}
 	}
 	
-	if(strcmp(input_str,"fg") ==0)
+	if(strcmp(input_str,"fg") == 0)
 	{
 		if(head == NULL){
 		printf("fg: current: no such job\n");
@@ -128,11 +129,9 @@ void execute_internal_commands(char *input_str)
 	}
 }
 
-if(strcmp(input_str,"bg") == 0)
+if(strcmp(input_str,"bg") == 0 && head != NULL)
 {
-	if(head != NULL){
-	kill (head->pid,SIGCONT);
+	kill(head->pid,SIGCONT);
 	signal(SIGCHLD,signal_handler);
-}
 }
 }

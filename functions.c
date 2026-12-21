@@ -79,7 +79,7 @@ void execute_external_commands(char *input_string)
 {
   
   char *cmd[50];
-  int i =0,j =0,pipe =0;
+  int i =0,pipe =0;
   char *c;
   c = strtok(input_string," ");
   while (c)
@@ -185,7 +185,19 @@ void delete_first(list **head){
   return ;
 }
 
-
+void delete_job(int child,list **head)
+{
+    list **p = head;
+    while (*p != NULL) {
+        if ((*p)->pid == child) {
+            list *temp = *p;
+            *p = temp->link;
+            free(temp);
+            return;
+        }
+        p = &(*p)->link;
+    }
+}
 
 int validation(int argc,char *argv[],int *cmd_pos,int *count){
   signal(SIGSEGV,signal_handler );

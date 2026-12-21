@@ -1,17 +1,31 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+// #include <stdio.h>
+// #include <string.h>
+// #include <stdlib.h>
+// #include <fcntl.h>
+// #include <unistd.h>
+// #include "system.h"
+// #include <sys/wait.h>
+// #include <system.h>
+// #include <signal.h>
+// #include <sys/types.h>
+// #include <sys/stat.h>
+// #include <stddef.h>
+
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <signal.h>
+#include <stddef.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <stddef.h>
 #include <sys/wait.h>
- 
+
+
 
 #define BUILTIN		1
 #define EXTERNAL	2
@@ -52,4 +66,6 @@ int insert_first_cmd(list **head,int pid,char *cmd);
 
 int validation(int argc,char *argv[],int *cmd_pos,int *count);
 void delete_first(list **head);
+
+void delete_job(int child,list **head);
 #endif
