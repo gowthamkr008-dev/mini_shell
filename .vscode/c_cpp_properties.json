@@ -1,16 +1,17 @@
 {
-    "configurations": [
-        {
-            "name": "Linux",
-           "includePath": [
-    "${workspaceFolder}/**",
-    "/usr/include",
-    "/usr/include/x86_64-linux-gnu"
-],
-            "compilerPath": "/usr/bin/gcc",
-            "cStandard": "gnu11",
-            "intelliSenseMode": "linux-gcc-x64"
-        }
-    ],
-    "version": 4
+  "configurations": [
+    {
+      "name": "windows-gcc-x64",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/usr/include",
+        "/usr/include/x86_64-linux-gnu"
+      ],
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "intelliSenseMode": "windows-gcc-x64",
+      "cppStandard": "${default}"
+    }
+  ],
+  "version": 4
 }
