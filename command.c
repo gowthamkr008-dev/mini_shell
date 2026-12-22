@@ -108,6 +108,8 @@ void execute_internal_commands(char *input_str)									// Run a built-in comman
 		else if (strcmp(input_str + i, "$SHELL") == 0)   		 // SHELL variable
 		{
 			printf("%s\n", getenv("SHELL"));
+		}else{
+			printf("%s\n",input_str + i);
 		}
 	}
 
